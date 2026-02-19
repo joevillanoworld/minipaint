@@ -6,6 +6,7 @@ Implements the Tool abstract base class and concrete tool implementations.
 from abc import ABC, abstractmethod
 from PyQt5.QtCore import QPoint, Qt
 from PyQt5.QtGui import QPainter, QPen, QColor
+from PyQt5.QtCore import Qt
 from constants import BACKGROUND_COLOR
 
 

@@ -98,7 +98,6 @@ class MainWindow(QMainWindow):
     def createToolbar(self):
         """Create the toolbar with tool buttons and controls."""
         toolbar = QToolBar()
-        #toolbar.setIconSize(Qt.QSize(32, 32))
         toolbar.setMovable(False)
         self.addToolBar(toolbar)
         
@@ -323,4 +322,17 @@ class MainWindow(QMainWindow):
                 self.statusBar().showMessage("Undo")
                 self.updateUndoRedoButtons()
 
-    
+    def onRedo(self):
+        """Perform redo operation."""
+        if self.tool_manager.canRedo():
+            next_state = self.tool_manager.redo()
+            
+            if next_state is not None:
+                self.canvas.restoreState(next_state)
+                self.statusBar().showMessage("Redo")
+                self.updateUndoRedoButtons()
+
+    def updateUndoRedoButtons(self):
+        """Enable/disable undo and redo buttons based on stack state."""
+        self.undo_action.setEnabled(self.tool_manager.canUndo())
+        self.redo_action.setEnabled(self.tool_manager.canRedo())
